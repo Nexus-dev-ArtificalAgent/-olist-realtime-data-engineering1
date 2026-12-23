@@ -1,12 +1,55 @@
-﻿data/
+﻿# Environment and credentials
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Dataset and runtime directories
+/data/
+/datasets/
+/logs/
+/runtime/
+/artifacts/
+/volumes/
+
+# SQLite databases
 *.db
 *.sqlite
 *.sqlite3
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-.vscode/
-.DS_Store
-Thumbs.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Runtime files
+*.log
+/serving_snapshot*.json
+
+# Temporary files
+*.tmp
+*.bak
+*.swp

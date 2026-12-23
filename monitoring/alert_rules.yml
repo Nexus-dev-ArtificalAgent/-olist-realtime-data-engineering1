@@ -1,0 +1,133 @@
+groups:
+- name: olist_observability
+  interval: 15s
+  rules:
+  - alert: OlistRequiredTargetDown
+    expr: up{job=~"prometheus|olist-grafana|olist-kafka|olist-batch|olist-serving"}
+      == 0
+    for: 1m
+    labels:
+      severity: critical
+    annotations:
+      summary: Required monitoring target unreachable
+      description: 'Observed value: {{ $value }}; labels: {{ $labels }}'
+  - alert: OlistKafkaLagHigh
+    expr: sum by (consumergroup, topic) (kafka_consumergroup_lag >= 0) > 1000
+    for: 5m
+    labels:
+      severity: warning
+    annotations:
+      summary: Consumer group lag exceeds 1000 events
+      description: 'Observed value: {{ $value }}; labels: {{ $labels }}'
+  - alert: OlistRawErrors
+    expr: sum(increase(olist_raw_errors_total[5m])) > 0
+    for: 0m
+    labels:
+      severity: warning
+    annotations:
+      summary: Raw ingestion errors detected
+      description: 'Observed value: {{ $value }}; labels: {{ $labels }}'
+  - alert: OlistRawCommitFailures
+    expr: sum(increase(olist_raw_commit_failures_total[5m])) > 0
+    for: 0m
+    labels:
+      severity: critical
+    annotations:
+      summary: Raw consumer commit failures detected
+      description: 'Observed value: {{ $value }}; labels: {{ $labels }}'
+  - alert: OlistSpeedFatalErrors
+    expr: sum(increase(olist_speed_fatal_errors_total[5m])) > 0
+    for: 0m
+    labels:
+      severity: critical
+    annotations:
+      summary: Speed consumer fatal errors observed
+      description: 'Observed value: {{ $value }}; labels: {{ $labels }}'
+  - alert: OlistSpeedLatencyHigh
+    expr: histogram_quantile(0.95, sum by (le) (rate(olist_speed_processing_seconds_bucket[5m])))
+      > 1
+    for: 2m
+    labels:
+      severity: warning
+    annotations:
+      summary: Successful handling p95 exceeds one second
+      description: 'Observed value: {{ $value }}; labels: {{ $labels }}'
+  - alert: OlistRawUploadLatencyHigh
+    expr: histogram_quantile(0.95, sum by (le) (rate(olist_raw_upload_seconds_bucket[5m])))
+      > 5
+    for: 2m
+    labels:
+      severity: warning
+    annotations:
+      summary: Raw upload p95 exceeds five seconds
+      description: 'Observed value: {{ $value }}; labels: {{ $labels }}'
+  - alert: OlistBatchFailed
+    expr: (olist_batch_latest_status{status="failed"} == 1) and on(job,instance) (olist_batch_audit_stale
+      == 0) and on(job,instance) (up{job="olist-batch"} == 1)
+    for: 1m
+    labels:
+      severity: critical
+    annotations:
+      summary: Latest audited batch failed
+      description: 'Observed value: {{ $value }}; labels: {{ $labels }}'
+  - alert: OlistBatchConflicts
+    expr: (olist_batch_latest_conflicting_event_count > 0) and on(job,instance) (olist_batch_audit_stale
+      == 0) and on(job,instance) (up{job="olist-batch"} == 1)
+    for: 1m
+    labels:
+      severity: critical
+    annotations:
+      summary: Latest batch contains conflicting events
+      description: 'Observed value: {{ $value }}; labels: {{ $labels }}'
+  - alert: OlistBatchRejected
+    expr: (olist_batch_latest_rejected_event_count > 0) and on(job,instance) (olist_batch_audit_stale
+      == 0) and on(job,instance) (up{job="olist-batch"} == 1)
+    for: 1m
+    labels:
+      severity: warning
+    annotations:
+      summary: Latest batch contains rejected events
+      description: 'Observed value: {{ $value }}; labels: {{ $labels }}'
+  - alert: OlistBatchAuditStale
+    expr: olist_batch_audit_stale == 1
+    for: 1m
+    labels:
+      severity: warning
+    annotations:
+      summary: Batch audit cache stale
+      description: 'Observed value: {{ $value }}; labels: {{ $labels }}'
+  - alert: OlistExporterRefreshFailed
+    expr: (olist_batch_refresh_success == 0) or (olist_serving_refresh_success ==
+      0)
+    for: 1m
+    labels:
+      severity: warning
+    annotations:
+      summary: Exporter refresh unsuccessful
+      description: 'Observed value: {{ $value }}; labels: {{ $labels }}'
+  - alert: OlistServingSnapshotMissing
+    expr: olist_serving_snapshot_available == 0
+    for: 1m
+    labels:
+      severity: warning
+    annotations:
+      summary: Serving snapshot unavailable
+      description: 'Observed value: {{ $value }}; labels: {{ $labels }}'
+  - alert: OlistServingSnapshotStale
+    expr: olist_serving_snapshot_stale == 1
+    for: 2m
+    labels:
+      severity: warning
+    annotations:
+      summary: Serving snapshot stale; expected during manual snapshot workflow
+      description: 'Observed value: {{ $value }}; labels: {{ $labels }}'
+  - alert: OlistServingMismatch
+    expr: (olist_serving_matched == 0) and on(job,instance) (olist_serving_snapshot_available
+      == 1) and on(job,instance) (olist_serving_snapshot_stale == 0) and on(job,instance)
+      (up{job="olist-serving"} == 1)
+    for: 1m
+    labels:
+      severity: warning
+    annotations:
+      summary: Fresh serving snapshot not matched; inspect status
+      description: 'Observed value: {{ $value }}; labels: {{ $labels }}'

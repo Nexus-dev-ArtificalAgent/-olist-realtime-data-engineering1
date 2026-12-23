@@ -1,0 +1,133 @@
+Dataset audit: FAIL
+{"PASS": 51, "WARNING": 8, "SKIPPED": 2, "FAIL": 2}
+Complete: True | Elapsed: 232.703s
+Stage: DA-07 shipping timestamps | Last progress: {'processed': 112650, 'total': 112650, 'elapsed_seconds': 0.56, 'rows_per_second': 200088.81, 'eta_seconds': 0.0}
+Policy result: {"policy_version": "1.0.0", "raw_dataset_quality": "FAIL", "policy_validation": "PASS", "dataset_readiness": "READY_WITH_EXCEPTIONS", "criteria": {"fingerprint": true, "strict_counts": true, "recovered": true, "accepted": true, "quarantine": true, "unexpected_rejections": true, "no_lost_or_changed": true, "no_other_failures": true, "missing_approval": true, "payment_baseline": true, "duplicate_ids": true}, "strict_baseline": {"scope": "accepted candidate events; not published or deduplicated", "raw": {"gmv": "13591643.70", "freight": "2251909.54", "payment": "16008872.12"}, "accepted": {"gmv": "13589687.48", "freight": "2251476.53", "payment": "15970270.10"}, "excluded_difference": {"gmv": "1956.22", "freight": "433.01", "payment": "38602.02"}, "distinct_affected_orders": 183, "distinct_chronology_orders": 1382, "duplicate_event_ids": 0, "valid_for_reconciliation": true}, "policy_baseline": {"scope": "accepted candidate events; not published or deduplicated", "raw": {"gmv": "13591643.70", "freight": "2251909.54", "payment": "16008872.12"}, "accepted": {"gmv": "13591494.70", "freight": "2251859.97", "payment": "15971742.35"}, "excluded_difference": {"gmv": "149.00", "freight": "49.57", "payment": "37129.77"}, "distinct_affected_orders": 161, "distinct_chronology_orders": 1382, "duplicate_event_ids": 0, "valid_for_reconciliation": true}, "recovered_events": 36, "lost_events": 0, "changed_events": 0, "unexpected_rejections": 0, "quarantined_candidates": 1, "missing_approval_payments": 175, "strict_checks": [{"group": "DA-02", "name": "orders", "status": "PASS", "columns": ["order_id", "customer_id", "order_status", "order_purchase_timestamp", "order_approved_at", "order_delivered_carrier_date", "order_delivered_customer_date", "order_estimated_delivery_date"], "missing": [], "extra": []}, {"group": "DA-01", "name": "orders", "status": "PASS", "bytes": 17654914, "encoding": "UTF-8 (BOM accepted)", "malformed_rows": 0}, {"group": "DA-03", "name": "orders", "status": "PASS", "rows": 99441, "cardinality": {"order_id": 99441, "order_status": 8}}, {"group": "DA-06", "name": "orders", "status": "WARNING", "missing": {"order_id": {"count": 0, "rate": 0.0}, "customer_id": {"count": 0, "rate": 0.0}, "order_status": {"count": 0, "rate": 0.0}, "order_purchase_timestamp": {"count": 0, "rate": 0.0}, "order_approved_at": {"count": 160, "rate": 0.0016089942780140988}, "order_delivered_carrier_date": {"count": 1783, "rate": 0.017930229985619613}, "order_delivered_customer_date": {"count": 2965, "rate": 0.02981667521444877}, "order_estimated_delivery_date": {"count": 0, "rate": 0.0}}}, {"group": "DA-04", "name": "orders", "status": "PASS", "count": 0, "null_keys": 0, "duplicate_excess": 0}, {"group": "DA-02", "name": "order_items", "status": "PASS", "columns": ["order_id", "order_item_id", "product_id", "seller_id", "shipping_limit_date", "price", "freight_value"], "missing": [], "extra": []}, {"group": "DA-01", "name": "order_items", "status": "PASS", "bytes": 15438671, "encoding": "UTF-8 (BOM accepted)", "malformed_rows": 0}, {"group": "DA-03", "name": "order_items", "status": "PASS", "rows": 112650, "cardinality": {"order_id": 98666, "order_item_id": 21}}, {"group": "DA-06", "name": "order_items", "status": "PASS", "missing": {"order_id": {"count": 0, "rate": 0.0}, "order_item_id": {"count": 0, "rate": 0.0}, "product_id": {"count": 0, "rate": 0.0}, "seller_id": {"count": 0, "rate": 0.0}, "shipping_limit_date": {"count": 0, "rate": 0.0}, "price": {"count": 0, "rate": 0.0}, "freight_value": {"count": 0, "rate": 0.0}}}, {"group": "DA-04", "name": "order_items", "status": "PASS", "count": 0, "null_keys": 0, "duplicate_excess": 0}, {"group": "DA-02", "name": "order_payments", "status": "PASS", "columns": ["order_id", "payment_sequential", "payment_type", "payment_installments", "payment_value"], "missing": [], "extra": []}, {"group": "DA-01", "name": "order_payments", "status": "PASS", "bytes": 5777138, "encoding": "UTF-8 (BOM accepted)", "malformed_rows": 0}, {"group": "DA-03", "name": "order_payments", "status": "PASS", "rows": 103886, "cardinality": {"order_id": 99440, "payment_sequential": 29, "payment_type": 5}}, {"group": "DA-06", "name": "order_payments", "status": "PASS", "missing": {"order_id": {"count": 0, "rate": 0.0}, "payment_sequential": {"count": 0, "rate": 0.0}, "payment_type": {"count": 0, "rate": 0.0}, "payment_installments": {"count": 0, "rate": 0.0}, "payment_value": {"count": 0, "rate": 0.0}}}, {"group": "DA-04", "name": "order_payments", "status": "PASS", "count": 0, "null_keys": 0, "duplicate_excess": 0}, {"group": "DA-02", "name": "customers", "status": "PASS", "columns": ["customer_id", "customer_unique_id", "customer_zip_code_prefix", "customer_city", "customer_state"], "missing": [], "extra": []}, {"group": "DA-01", "name": "customers", "status": "PASS", "bytes": 8562358, "encoding": "UTF-8 (BOM accepted)", "malformed_rows": 0}, {"group": "DA-03", "name": "customers", "status": "PASS", "rows": 99441, "cardinality": {"customer_id": 99441, "customer_unique_id": 96096, "customer_state": 27}}, {"group": "DA-06", "name": "customers", "status": "PASS", "missing": {"customer_id": {"count": 0, "rate": 0.0}, "customer_unique_id": {"count": 0, "rate": 0.0}, "customer_zip_code_prefix": {"count": 0, "rate": 0.0}, "customer_city": {"count": 0, "rate": 0.0}, "customer_state": {"count": 0, "rate": 0.0}}}, {"group": "DA-04", "name": "customers", "status": "PASS", "count": 0, "null_keys": 0, "duplicate_excess": 0}, {"group": "DA-02", "name": "products", "status": "PASS", "columns": ["product_id", "product_category_name", "product_name_lenght", "product_description_lenght", "product_photos_qty", "product_weight_g", "product_length_cm", "product_height_cm", "product_width_cm"], "missing": [], "extra": []}, {"group": "DA-01", "name": "products", "status": "PASS", "bytes": 2379446, "encoding": "UTF-8 (BOM accepted)", "malformed_rows": 0}, {"group": "DA-03", "name": "products", "status": "PASS", "rows": 32951, "cardinality": {"product_id": 32951, "product_category_name": 73}}, {"group": "DA-06", "name": "products", "status": "WARNING", "missing": {"product_id": {"count": 0, "rate": 0.0}, "product_category_name": {"count": 610, "rate": 0.018512336499651}, "product_name_lenght": {"count": 610, "rate": 0.018512336499651}, "product_description_lenght": {"count": 610, "rate": 0.018512336499651}, "product_photos_qty": {"count": 610, "rate": 0.018512336499651}, "product_weight_g": {"count": 2, "rate": 6.069618524475737e-05}, "product_length_cm": {"count": 2, "rate": 6.069618524475737e-05}, "product_height_cm": {"count": 2, "rate": 6.069618524475737e-05}, "product_width_cm": {"count": 2, "rate": 6.069618524475737e-05}}}, {"group": "DA-04", "name": "products", "status": "PASS", "count": 0, "null_keys": 0, "duplicate_excess": 0}, {"group": "DA-02", "name": "sellers", "status": "PASS", "columns": ["seller_id", "seller_zip_code_prefix", "seller_city", "seller_state"], "missing": [], "extra": []}, {"group": "DA-01", "name": "sellers", "status": "PASS", "bytes": 174703, "encoding": "UTF-8 (BOM accepted)", "malformed_rows": 0}, {"group": "DA-03", "name": "sellers", "status": "PASS", "rows": 3095, "cardinality": {"seller_id": 3095}}, {"group": "DA-06", "name": "sellers", "status": "PASS", "missing": {"seller_id": {"count": 0, "rate": 0.0}, "seller_zip_code_prefix": {"count": 0, "rate": 0.0}, "seller_city": {"count": 0, "rate": 0.0}, "seller_state": {"count": 0, "rate": 0.0}}}, {"group": "DA-04", "name": "sellers", "status": "PASS", "count": 0, "null_keys": 0, "duplicate_excess": 0}, {"group": "DA-02", "name": "category_translation", "status": "PASS", "columns": ["product_category_name", "product_category_name_english"], "missing": [], "extra": []}, {"group": "DA-01", "name": "category_translation", "status": "PASS", "bytes": 2613, "encoding": "UTF-8 (BOM accepted)", "malformed_rows": 0}, {"group": "DA-03", "name": "category_translation", "status": "PASS", "rows": 71, "cardinality": {"product_category_name": 71}}, {"group": "DA-06", "name": "category_translation", "status": "PASS", "missing": {"product_category_name": {"count": 0, "rate": 0.0}, "product_category_name_english": {"count": 0, "rate": 0.0}}}, {"group": "DA-04", "name": "category_translation", "status": "PASS", "count": 0, "null_keys": 0, "duplicate_excess": 0}, {"group": "DA-02", "name": "order_reviews", "status": "PASS", "columns": ["review_id", "order_id", "review_score", "review_comment_title", "review_comment_message", "review_creation_date", "review_answer_timestamp"], "missing": [], "extra": []}, {"group": "DA-01", "name": "order_reviews", "status": "PASS", "bytes": 14451670, "encoding": "UTF-8 (BOM accepted)", "malformed_rows": 0}, {"group": "DA-03", "name": "order_reviews", "status": "PASS", "rows": 99224, "cardinality": {"review_id": 98410, "order_id": 98673}}, {"group": "DA-06", "name": "order_reviews", "status": "WARNING", "missing": {"review_id": {"count": 0, "rate": 0.0}, "order_id": {"count": 0, "rate": 0.0}, "review_score": {"count": 0, "rate": 0.0}, "review_comment_title": {"count": 87658, "rate": 0.8834354591631057}, "review_comment_message": {"count": 58274, "rate": 0.5872974280416028}, "review_creation_date": {"count": 0, "rate": 0.0}, "review_answer_timestamp": {"count": 0, "rate": 0.0}}}, {"group": "DA-04", "name": "order_reviews", "status": "SKIPPED", "reason": "No uniqueness assumption for this source"}, {"group": "DA-02", "name": "geolocation", "status": "PASS", "columns": ["geolocation_zip_code_prefix", "geolocation_lat", "geolocation_lng", "geolocation_city", "geolocation_state"], "missing": [], "extra": []}, {"group": "DA-01", "name": "geolocation", "status": "PASS", "bytes": 61273883, "encoding": "UTF-8 (BOM accepted)", "malformed_rows": 0}, {"group": "DA-03", "name": "geolocation", "status": "PASS", "rows": 1000163, "cardinality": {"geolocation_zip_code_prefix": 19015}}, {"group": "DA-06", "name": "geolocation", "status": "PASS", "missing": {"geolocation_zip_code_prefix": {"count": 0, "rate": 0.0}, "geolocation_lat": {"count": 0, "rate": 0.0}, "geolocation_lng": {"count": 0, "rate": 0.0}, "geolocation_city": {"count": 0, "rate": 0.0}, "geolocation_state": {"count": 0, "rate": 0.0}}}, {"group": "DA-04", "name": "geolocation", "status": "SKIPPED", "reason": "No uniqueness assumption for this source"}, {"group": "DA-05", "name": "orders.customer_id -> customers", "status": "FAIL", "count": 1}, {"group": "DA-05", "name": "order_items.order_id -> orders", "status": "PASS", "count": 0}, {"group": "DA-05", "name": "order_items.product_id -> products", "status": "PASS", "count": 0}, {"group": "DA-05", "name": "order_items.seller_id -> sellers", "status": "PASS", "count": 0}, {"group": "DA-05", "name": "order_payments.order_id -> orders", "status": "PASS", "count": 0}, {"group": "DA-05", "name": "products.product_category_name -> category_translation", "status": "WARNING", "count": 13}, {"group": "DA-05", "name": "order_reviews.order_id -> orders", "status": "PASS", "count": 0}, {"group": "DA-08", "name": "order_items", "status": "PASS", "count": 0, "invalid": {}}, {"group": "DA-08", "name": "order_payments", "status": "PASS", "count": 0, "invalid": {}}, {"group": "DA-08", "name": "order value vs payment total", "status": "WARNING", "count": 1349, "totals": {"price": "13591643.70", "freight_value": "2251909.54", "payment_value": "16008872.12"}, "net_difference": "-165318.88"}, {"group": "DA-07", "name": "invalid or ambiguous timestamps", "status": "FAIL", "count": 28, "by_field": {"order_purchase_timestamp": 13, "order_approved_at": 9, "shipping_limit_date": 6}, "timezone": "America/Sao_Paulo"}, {"group": "DA-07", "name": "chronological anomalies", "status": "WARNING", "count": 1609, "by_pair": {"order_approved_at > order_delivered_carrier_date": 1359, "order_approved_at > order_delivered_customer_date": 61, "order_purchase_timestamp > order_delivered_carrier_date": 166, "order_delivered_carrier_date > order_delivered_customer_date": 23}}, {"group": "DA-09", "name": "order status distribution", "status": "WARNING", "distribution": {"delivered": 96478, "invoiced": 314, "shipped": 1107, "processing": 301, "unavailable": 609, "canceled": 625, "created": 5, "approved": 2}, "anomalies": {"non-delivered with completion timestamp": 6, "delivered without completion timestamp": 8}}, {"group": "DA-10", "name": "candidate eligibility", "status": "WARNING", "candidates": {"order.created": 99441, "order.approved": 99281, "delivery.dispatched": 97658, "delivery.completed": 96476, "payment.recorded": 103711}, "missing_timestamp": {"delivery.dispatched": 1783, "delivery.completed": 2965, "order.approved": 160, "payment.recorded": 175}, "orphan_payment_rows": 0, "orphan_item_rows": 0, "policy": "Payment approval proxy; missing approval is reported, not fabricated; category uses source Portuguese name"}, {"group": "DA-11", "name": "event contract rejections", "status": "FAIL", "count": 37, "accepted": {"order.created": 99422, "order.approved": 99272, "delivery.dispatched": 97658, "delivery.completed": 96476, "payment.recorded": 103702}, "rejected": {"order.created": 19, "order.approved": 9, "payment.recorded": 9}, "top_errors": {"order.created": [["ValueError: invalid source timestamp", 13], ["EventValidationError: customer_unique_id contains invalid characters.", 5], ["KeyError: '89bd3cf6475e5036e8e417aa3851e548'", 1]], "order.approved": [["ValueError: invalid source timestamp", 9]], "payment.recorded": [["ValueError: invalid source timestamp", 9]]}, "schema_version": "1.0.0"}, {"group": "DA-11", "name": "duplicate candidate event IDs", "status": "PASS", "count": 0}, {"group": "DA-12", "name": "replay estimate", "status": "PASS", "accepted_events": 496530, "first_utc": "2016-09-05T00:15:19+00:00", "last_utc": "2018-10-17T20:30:18+00:00", "source_span_seconds": 66773699.0, "speed_multiplier": 3600.0, "ideal_replay_seconds": 18548.249722222223, "max_event_bytes": 4584, "note": "Ideal clock only; excludes Kafka overhead and sleep-cap policy. No Kafka publication tested."}]}
+Replay baseline: {"scope": "accepted candidate events; not published or deduplicated", "raw": {"gmv": "13591643.70", "freight": "2251909.54", "payment": "16008872.12"}, "accepted": {"gmv": "13591494.70", "freight": "2251859.97", "payment": "15971742.35"}, "excluded_difference": {"gmv": "149.00", "freight": "49.57", "payment": "37129.77"}, "distinct_affected_orders": 161, "distinct_chronology_orders": 1382, "duplicate_event_ids": 0, "valid_for_reconciliation": true}
+Exception counts: {"policy_normalization": 5, "orphan_reference": 14, "financial_discrepancy": 1349, "chronological_anomaly": 1609, "payment_missing_approval": 175, "policy_timestamp": 28, "rejected_event": 1, "affected_order_financials": 161, "recovered_event": 36, "quarantined_event": 1}
+[PASS] DA-02 orders
+  {"columns": ["order_id", "customer_id", "order_status", "order_purchase_timestamp", "order_approved_at", "order_delivered_carrier_date", "order_delivered_customer_date", "order_estimated_delivery_date"], "missing": [], "extra": []}
+[PASS] DA-01 orders
+  {"bytes": 17654914, "encoding": "UTF-8 (BOM accepted)", "malformed_rows": 0}
+[PASS] DA-03 orders
+  {"rows": 99441, "cardinality": {"order_id": 99441, "order_status": 8}}
+[WARNING] DA-06 orders
+  {"missing": {"order_id": {"count": 0, "rate": 0.0}, "customer_id": {"count": 0, "rate": 0.0}, "order_status": {"count": 0, "rate": 0.0}, "order_purchase_timestamp": {"count": 0, "rate": 0.0}, "order_approved_at": {"count": 160, "rate": 0.0016089942780140988}, "order_delivered_carrier_date": {"count": 1783, "rate": 0.017930229985619613}, "order_delivered_customer_date": {"count": 2965, "rate": 0.02981667521444877}, "order_estimated_delivery_date": {"count": 0, "rate": 0.0}}}
+[PASS] DA-04 orders
+  {"count": 0, "null_keys": 0, "duplicate_excess": 0}
+[PASS] DA-02 order_items
+  {"columns": ["order_id", "order_item_id", "product_id", "seller_id", "shipping_limit_date", "price", "freight_value"], "missing": [], "extra": []}
+[PASS] DA-01 order_items
+  {"bytes": 15438671, "encoding": "UTF-8 (BOM accepted)", "malformed_rows": 0}
+[PASS] DA-03 order_items
+  {"rows": 112650, "cardinality": {"order_id": 98666, "order_item_id": 21}}
+[PASS] DA-06 order_items
+  {"missing": {"order_id": {"count": 0, "rate": 0.0}, "order_item_id": {"count": 0, "rate": 0.0}, "product_id": {"count": 0, "rate": 0.0}, "seller_id": {"count": 0, "rate": 0.0}, "shipping_limit_date": {"count": 0, "rate": 0.0}, "price": {"count": 0, "rate": 0.0}, "freight_value": {"count": 0, "rate": 0.0}}}
+[PASS] DA-04 order_items
+  {"count": 0, "null_keys": 0, "duplicate_excess": 0}
+[PASS] DA-02 order_payments
+  {"columns": ["order_id", "payment_sequential", "payment_type", "payment_installments", "payment_value"], "missing": [], "extra": []}
+[PASS] DA-01 order_payments
+  {"bytes": 5777138, "encoding": "UTF-8 (BOM accepted)", "malformed_rows": 0}
+[PASS] DA-03 order_payments
+  {"rows": 103886, "cardinality": {"order_id": 99440, "payment_sequential": 29, "payment_type": 5}}
+[PASS] DA-06 order_payments
+  {"missing": {"order_id": {"count": 0, "rate": 0.0}, "payment_sequential": {"count": 0, "rate": 0.0}, "payment_type": {"count": 0, "rate": 0.0}, "payment_installments": {"count": 0, "rate": 0.0}, "payment_value": {"count": 0, "rate": 0.0}}}
+[PASS] DA-04 order_payments
+  {"count": 0, "null_keys": 0, "duplicate_excess": 0}
+[PASS] DA-02 customers
+  {"columns": ["customer_id", "customer_unique_id", "customer_zip_code_prefix", "customer_city", "customer_state"], "missing": [], "extra": []}
+[PASS] DA-01 customers
+  {"bytes": 8562358, "encoding": "UTF-8 (BOM accepted)", "malformed_rows": 0}
+[PASS] DA-03 customers
+  {"rows": 99441, "cardinality": {"customer_id": 99441, "customer_unique_id": 96096, "customer_state": 27}}
+[PASS] DA-06 customers
+  {"missing": {"customer_id": {"count": 0, "rate": 0.0}, "customer_unique_id": {"count": 0, "rate": 0.0}, "customer_zip_code_prefix": {"count": 0, "rate": 0.0}, "customer_city": {"count": 0, "rate": 0.0}, "customer_state": {"count": 0, "rate": 0.0}}}
+[PASS] DA-04 customers
+  {"count": 0, "null_keys": 0, "duplicate_excess": 0}
+[PASS] DA-02 products
+  {"columns": ["product_id", "product_category_name", "product_name_lenght", "product_description_lenght", "product_photos_qty", "product_weight_g", "product_length_cm", "product_height_cm", "product_width_cm"], "missing": [], "extra": []}
+[PASS] DA-01 products
+  {"bytes": 2379446, "encoding": "UTF-8 (BOM accepted)", "malformed_rows": 0}
+[PASS] DA-03 products
+  {"rows": 32951, "cardinality": {"product_id": 32951, "product_category_name": 73}}
+[WARNING] DA-06 products
+  {"missing": {"product_id": {"count": 0, "rate": 0.0}, "product_category_name": {"count": 610, "rate": 0.018512336499651}, "product_name_lenght": {"count": 610, "rate": 0.018512336499651}, "product_description_lenght": {"count": 610, "rate": 0.018512336499651}, "product_photos_qty": {"count": 610, "rate": 0.018512336499651}, "product_weight_g": {"count": 2, "rate": 6.069618524475737e-05}, "product_length_cm": {"count": 2, "rate": 6.069618524475737e-05}, "product_height_cm": {"count": 2, "rate": 6.069618524475737e-05}, "product_width_cm": {"count": 2, "rate": 6.069618524475737e-05}}}
+[PASS] DA-04 products
+  {"count": 0, "null_keys": 0, "duplicate_excess": 0}
+[PASS] DA-02 sellers
+  {"columns": ["seller_id", "seller_zip_code_prefix", "seller_city", "seller_state"], "missing": [], "extra": []}
+[PASS] DA-01 sellers
+  {"bytes": 174703, "encoding": "UTF-8 (BOM accepted)", "malformed_rows": 0}
+[PASS] DA-03 sellers
+  {"rows": 3095, "cardinality": {"seller_id": 3095}}
+[PASS] DA-06 sellers
+  {"missing": {"seller_id": {"count": 0, "rate": 0.0}, "seller_zip_code_prefix": {"count": 0, "rate": 0.0}, "seller_city": {"count": 0, "rate": 0.0}, "seller_state": {"count": 0, "rate": 0.0}}}
+[PASS] DA-04 sellers
+  {"count": 0, "null_keys": 0, "duplicate_excess": 0}
+[PASS] DA-02 category_translation
+  {"columns": ["product_category_name", "product_category_name_english"], "missing": [], "extra": []}
+[PASS] DA-01 category_translation
+  {"bytes": 2613, "encoding": "UTF-8 (BOM accepted)", "malformed_rows": 0}
+[PASS] DA-03 category_translation
+  {"rows": 71, "cardinality": {"product_category_name": 71}}
+[PASS] DA-06 category_translation
+  {"missing": {"product_category_name": {"count": 0, "rate": 0.0}, "product_category_name_english": {"count": 0, "rate": 0.0}}}
+[PASS] DA-04 category_translation
+  {"count": 0, "null_keys": 0, "duplicate_excess": 0}
+[PASS] DA-02 order_reviews
+  {"columns": ["review_id", "order_id", "review_score", "review_comment_title", "review_comment_message", "review_creation_date", "review_answer_timestamp"], "missing": [], "extra": []}
+[PASS] DA-01 order_reviews
+  {"bytes": 14451670, "encoding": "UTF-8 (BOM accepted)", "malformed_rows": 0}
+[PASS] DA-03 order_reviews
+  {"rows": 99224, "cardinality": {"review_id": 98410, "order_id": 98673}}
+[WARNING] DA-06 order_reviews
+  {"missing": {"review_id": {"count": 0, "rate": 0.0}, "order_id": {"count": 0, "rate": 0.0}, "review_score": {"count": 0, "rate": 0.0}, "review_comment_title": {"count": 87658, "rate": 0.8834354591631057}, "review_comment_message": {"count": 58274, "rate": 0.5872974280416028}, "review_creation_date": {"count": 0, "rate": 0.0}, "review_answer_timestamp": {"count": 0, "rate": 0.0}}}
+[SKIPPED] DA-04 order_reviews
+  {"reason": "No uniqueness assumption for this source"}
+[PASS] DA-02 geolocation
+  {"columns": ["geolocation_zip_code_prefix", "geolocation_lat", "geolocation_lng", "geolocation_city", "geolocation_state"], "missing": [], "extra": []}
+[PASS] DA-01 geolocation
+  {"bytes": 61273883, "encoding": "UTF-8 (BOM accepted)", "malformed_rows": 0}
+[PASS] DA-03 geolocation
+  {"rows": 1000163, "cardinality": {"geolocation_zip_code_prefix": 19015}}
+[PASS] DA-06 geolocation
+  {"missing": {"geolocation_zip_code_prefix": {"count": 0, "rate": 0.0}, "geolocation_lat": {"count": 0, "rate": 0.0}, "geolocation_lng": {"count": 0, "rate": 0.0}, "geolocation_city": {"count": 0, "rate": 0.0}, "geolocation_state": {"count": 0, "rate": 0.0}}}
+[SKIPPED] DA-04 geolocation
+  {"reason": "No uniqueness assumption for this source"}
+[PASS] PV identifier collisions
+  {"count": 0, "collisions": {}}
+[FAIL] DA-05 orders.customer_id -> customers
+  {"count": 1}
+[PASS] DA-05 order_items.order_id -> orders
+  {"count": 0}
+[PASS] DA-05 order_items.product_id -> products
+  {"count": 0}
+[PASS] DA-05 order_items.seller_id -> sellers
+  {"count": 0}
+[PASS] DA-05 order_payments.order_id -> orders
+  {"count": 0}
+[WARNING] DA-05 products.product_category_name -> category_translation
+  {"count": 13}
+[PASS] DA-05 order_reviews.order_id -> orders
+  {"count": 0}
+[PASS] DA-08 order_items
+  {"count": 0, "invalid": {}}
+[PASS] DA-08 order_payments
+  {"count": 0, "invalid": {}}
+[WARNING] DA-08 order value vs payment total
+  {"count": 1349, "totals": {"price": "13591643.70", "freight_value": "2251909.54", "payment_value": "16008872.12"}, "net_difference": "-165318.88"}
+[PASS] DA-07 invalid or ambiguous timestamps
+  {"count": 0, "by_field": {}, "timezone": "America/Sao_Paulo"}
+[WARNING] DA-07 chronological anomalies
+  {"count": 1609, "by_pair": {"order_approved_at > order_delivered_carrier_date": 1359, "order_approved_at > order_delivered_customer_date": 61, "order_purchase_timestamp > order_delivered_carrier_date": 166, "order_delivered_carrier_date > order_delivered_customer_date": 23}}
+[WARNING] DA-09 order status distribution
+  {"distribution": {"delivered": 96478, "invoiced": 314, "shipped": 1107, "processing": 301, "unavailable": 609, "canceled": 625, "created": 5, "approved": 2}, "anomalies": {"non-delivered with completion timestamp": 6, "delivered without completion timestamp": 8}}
+[WARNING] DA-10 candidate eligibility
+  {"candidates": {"order.created": 99441, "order.approved": 99281, "delivery.dispatched": 97658, "delivery.completed": 96476, "payment.recorded": 103711}, "missing_timestamp": {"delivery.dispatched": 1783, "delivery.completed": 2965, "order.approved": 160, "payment.recorded": 175}, "orphan_payment_rows": 0, "orphan_item_rows": 0, "policy": "Payment approval proxy; missing approval is reported, not fabricated; category uses source Portuguese name"}
+[FAIL] DA-11 event contract rejections
+  {"count": 1, "accepted": {"order.created": 99440, "order.approved": 99281, "delivery.dispatched": 97658, "delivery.completed": 96476, "payment.recorded": 103711}, "rejected": {"order.created": 1}, "top_errors": {"order.created": [["KeyError: '89bd3cf6475e5036e8e417aa3851e548'", 1]]}, "schema_version": "1.0.0"}
+[PASS] DA-11 duplicate candidate event IDs
+  {"count": 0}
+[PASS] DA-12 replay estimate
+  {"accepted_events": 496566, "first_utc": "2016-09-05T00:15:19+00:00", "last_utc": "2018-10-17T20:30:18+00:00", "source_span_seconds": 66773699.0, "speed_multiplier": 3600.0, "ideal_replay_seconds": 18548.249722222223, "max_event_bytes": 4584, "note": "Ideal clock only; excludes Kafka overhead and sleep-cap policy. No Kafka publication tested."}

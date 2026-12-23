@@ -1,0 +1,11 @@
+apiVersion: 1
+providers:
+- name: olist-system
+  orgId: 1
+  folder: Olist Observability
+  type: file
+  disableDeletion: true
+  updateIntervalSeconds: 30
+  allowUiUpdates: false
+  options:
+    path: /var/lib/grafana/dashboards

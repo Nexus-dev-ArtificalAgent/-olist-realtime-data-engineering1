@@ -1,0 +1,37 @@
+﻿global:
+  scrape_interval: 5s
+scrape_configs:
+- job_name: prometheus
+  static_configs:
+  - targets:
+    - localhost:9090
+- job_name: olist-serving
+  static_configs:
+  - targets:
+    - host.docker.internal:9105
+- job_name: olist-producer
+  static_configs:
+  - targets:
+    - host.docker.internal:9101
+- job_name: olist-raw
+  static_configs:
+  - targets:
+    - host.docker.internal:9102
+- job_name: olist-speed
+  static_configs:
+  - targets:
+    - host.docker.internal:9103
+- job_name: olist-batch
+  static_configs:
+  - targets:
+    - host.docker.internal:9104
+- job_name: olist-kafka
+  static_configs:
+  - targets:
+    - kafka-exporter:9308
+- job_name: olist-grafana
+  static_configs:
+  - targets:
+    - grafana:3000
+rule_files:
+- /etc/prometheus/alert_rules.yml
